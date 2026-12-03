@@ -1,0 +1,16 @@
+{
+  "nameShort": "Palm IDE",
+  "nameLong": "Palm IDE",
+  "applicationName": "palm-ide",
+  "dataFolderName": ".palm-ide",
+  "sharedDataFolderName": ".palm-ide-shared",
+  "darwinBundleIdentifier": "app.palm.ide",
+  "darwinProfileUUID": "5B0E7C1A-6E2F-4C55-9A1D-7A3F2C8E4B10",
+  "darwinProfilePayloadUUID": "9D4F1E2B-3C6A-4B7E-8F10-2A5C7E9B1D34",
+  "urlProtocol": "palm-ide",
+  "serverApplicationName": "palm-ide-server",
+  "serverDataFolderName": ".palm-ide-server",
+  "tunnelApplicationName": "palm-ide-tunnel",
+  "licenseName": "MIT",
+  "enableTelemetry": false
+}

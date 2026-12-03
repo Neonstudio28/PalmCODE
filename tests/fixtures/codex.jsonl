@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a1e21a-f635-7e31-b5ae-4fbd26e565cb"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Configured service tier `priority` is not advertised as supported for model `gpt-6-luna` and will be omitted from requests."}}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'cat note.txt'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'cat note.txt'","aggregated_output":"hello palm\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"It says “hello palm.”"}}
+{"type":"turn.completed","usage":{"input_tokens":46141,"cached_input_tokens":22912,"cache_write_input_tokens":0,"output_tokens":45,"reasoning_output_tokens":0}}

@@ -1,0 +1,25 @@
+
+/* Palm IDE: Palm's signature light streak behind the empty editor, with the
+   Palm logo over it, in Palm Light and Palm Dark. (The theme's class names
+   end in its file name, e.g. "…themes-palm-light-json".) */
+[class*="palm-light-json"] .part.editor > .content .editor-group-container.empty,
+[class*="palm-dark-json"] .part.editor > .content .editor-group-container.empty {
+	/* Filling the area, with the streak passing just above the Palm logo as
+	   it does over the mark on Palm's home screen. */
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+[class*="palm-light-json"] .part.editor > .content .editor-group-container.empty {
+	background-image: url("../../media/palm-wallpaper-light.png");
+	background-color: #e7e5e1;
+}
+[class*="palm-dark-json"] .part.editor > .content .editor-group-container.empty {
+	background-image: url("../../media/palm-wallpaper-dark.png");
+	background-color: #030408;
+}
+/* The streak is the whole picture: no dimming of an empty, inactive group. */
+[class*="palm-light-json"] .part.editor > .content .editor-group-container.empty,
+[class*="palm-dark-json"] .part.editor > .content .editor-group-container.empty {
+	opacity: 1;
+}

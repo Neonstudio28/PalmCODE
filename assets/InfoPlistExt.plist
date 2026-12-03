@@ -1,0 +1,4 @@
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Palm uses the microphone only while you dictate a prompt.</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Palm transcribes your dictation on this Mac with Apple's Speech framework.</string>

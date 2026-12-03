@@ -1,0 +1,691 @@
+/* The agent panel, in the editor's own colours (Palm's, under the Palm themes). */
+:root {
+  --fg: var(--vscode-foreground);
+  --muted: var(--vscode-descriptionForeground);
+  --bg: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  --raised: var(--vscode-input-background);
+  --line: var(--vscode-widget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.2)));
+  --hover: var(--vscode-list-hoverBackground);
+  --accent: var(--vscode-button-background);
+  --on-accent: var(--vscode-button-foreground);
+  --danger: var(--vscode-errorForeground);
+  --success: var(--vscode-gitDecoration-addedResourceForeground, #75b16e);
+  --surface: #262626;
+  --mono: var(--vscode-editor-font-family, ui-monospace, Menlo, monospace);
+}
+body.vscode-light {
+  --surface: #f4f4f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  color: var(--fg);
+  background: var(--bg);
+  font-family: var(--vscode-font-family);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 8px;
+}
+.icon {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- restricted mode */
+.trust {
+  margin: 10px 4px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trust-title {
+  font-weight: 600;
+}
+.trust-sub {
+  color: var(--muted);
+}
+.trust-button {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  font: inherit;
+}
+.trust-button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+/* ---- empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18vh 12px 0;
+  gap: 4px;
+}
+.logo {
+  width: 34px;
+  height: 34px;
+  opacity: 0.85;
+  filter: invert(var(--logo-invert, 0));
+}
+body.vscode-dark .logo,
+body.vscode-high-contrast .logo {
+  --logo-invert: 1;
+}
+.empty-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.empty-sub {
+  color: var(--muted);
+}
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+  width: 100%;
+  max-width: 280px;
+}
+.suggestion {
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.suggestion:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+/* ---- messages */
+.msg {
+  margin: 0 0 16px;
+  animation: rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.msg.user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.bubble {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 7px 12px;
+  max-width: 92%;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ctx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 1px 7px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctx-chip .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 8px 0 4px;
+  margin-left: -4px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.status:disabled {
+  cursor: default;
+}
+.status.foldable:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+.status .status-icon {
+  width: 16px;
+  height: 16px;
+}
+.status.busy .status-icon {
+  color: var(--accent);
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.status.done .status-icon {
+  color: var(--success);
+}
+.status.error .status-icon {
+  color: var(--danger);
+}
+@keyframes twinkle {
+  50% {
+    transform: scale(0.8) rotate(20deg);
+    opacity: 0.6;
+  }
+}
+.label.shimmer {
+  background: linear-gradient(90deg, var(--muted) 40%, var(--fg) 50%, var(--muted) 60%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.chev {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.chev.open {
+  transform: rotate(90deg);
+}
+.thinking {
+  color: var(--muted);
+  border-left: 2px solid var(--line);
+  padding: 2px 0 2px 12px;
+  margin: 4px 0 8px 6px;
+  font-size: 12.5px;
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 6px;
+}
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  min-height: 24px;
+  padding: 1px 6px;
+  margin-left: -6px;
+  border-radius: 7px;
+  color: var(--muted);
+  overflow: hidden;
+}
+.tool:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+.tool .icon {
+  width: 13px;
+  height: 13px;
+}
+.tool .verb {
+  flex: none;
+  color: var(--fg);
+}
+.tool .summary {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.tool.failed .verb {
+  color: var(--danger);
+}
+.tool-output {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 2px 0 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.md p,
+.md ul,
+.md ol,
+.md blockquote {
+  margin: 0 0 9px;
+}
+.md ul,
+.md ol {
+  padding-left: 20px;
+}
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  margin: 14px 0 6px;
+  font-size: 13.5px;
+}
+.md code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 4px;
+}
+.md code.ref {
+  cursor: pointer;
+  color: var(--vscode-textLink-foreground);
+}
+.md a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+}
+.md a:hover {
+  text-decoration: underline;
+}
+.md blockquote {
+  border-left: 2px solid var(--line);
+  padding-left: 10px;
+  color: var(--muted);
+}
+.code {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 0 10px;
+  background: var(--vscode-textCodeBlock-background, var(--raised));
+}
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.copy-code {
+  font-size: 11px;
+  color: var(--muted);
+}
+.copy-code:hover {
+  color: var(--fg);
+}
+.code pre {
+  margin: 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+}
+.code pre code {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.error {
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.changed {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  margin: 4px 0 6px;
+}
+.changed-title {
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 0 4px 3px;
+}
+.changed-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  padding: 3px 4px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.changed-file:hover {
+  background: var(--hover);
+}
+.changed-file .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--success);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+  margin-left: -4px;
+  animation: rise 0.3s 0.1s both;
+}
+.action {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.action:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+/* ---- reactions: the EmojiReaction pill */
+.react {
+  position: relative;
+  display: flex;
+}
+.react-trigger {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: color-mix(in srgb, var(--fg) 60%, transparent);
+  transition: color 0.15s;
+}
+.react-trigger:hover {
+  color: var(--fg);
+}
+.react-trigger .icon {
+  width: 16px;
+  height: 16px;
+}
+.emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  display: block;
+}
+.emoji.small {
+  font-size: 17px;
+}
+.react-pill {
+  position: absolute;
+  left: 14px;
+  bottom: calc(100% + 16px);
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  z-index: 30;
+  animation: pill-in 0.45s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}
+.react-pill.closing {
+  animation: pill-out 0.18s ease-in both;
+}
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px) scale(0.85);
+  }
+}
+@keyframes pill-out {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.9);
+  }
+}
+.react-item {
+  position: relative;
+  z-index: 10;
+  padding: 4px;
+  border-radius: 50%;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: item-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.react-item:hover {
+  transform: translateY(-4px) scale(1.28);
+}
+.react-item:active {
+  transform: scale(0.92);
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+.tail {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--surface);
+  transform: translateX(-50%);
+}
+.tail.big {
+  width: 12px;
+  height: 12px;
+  bottom: -4px;
+  left: 50%;
+}
+.tail.small {
+  width: 6px;
+  height: 6px;
+  bottom: -16px;
+  left: calc(50% + 6px);
+}
+.particle {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  width: 26px;
+  height: 26px;
+  will-change: transform, opacity, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- composer */
+.composer {
+  margin: 0 10px 10px;
+  padding: 8px 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.composer.top {
+  margin: 10px 10px 0;
+}
+.composer.top .input {
+  min-height: 92px;
+}
+.messages.fresh {
+  flex: 1;
+  padding-top: 0;
+}
+.messages.fresh .empty {
+  padding-top: 18px;
+  align-items: stretch;
+  text-align: left;
+}
+.messages.fresh .empty .logo,
+.messages.fresh .empty .empty-title,
+.messages.fresh .empty .empty-sub {
+  display: none;
+}
+.messages.fresh .suggestions {
+  max-width: none;
+  margin-top: 0;
+}
+.composer:focus-within {
+  border-color: var(--vscode-focusBorder);
+}
+.composer .ctx-chip {
+  align-self: flex-start;
+  cursor: pointer;
+}
+.composer .ctx-chip.live {
+  color: var(--fg);
+}
+.composer .ctx-chip .chip-x {
+  opacity: 0.5;
+}
+.composer .ctx-chip:hover .chip-x {
+  opacity: 1;
+}
+.input {
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: none !important;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  line-height: 1.5;
+  padding: 2px 4px;
+  min-height: 22px;
+  max-height: 220px;
+}
+.input::placeholder {
+  color: var(--muted);
+}
+.composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.spacer {
+  flex: 1;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 7px;
+  padding: 3px 7px;
+  font: inherit;
+  font-size: 12px;
+  max-width: 50%;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.select:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+.send {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform 0.15s, opacity 0.15s;
+}
+.send:hover {
+  transform: scale(1.06);
+}
+.send .icon {
+  width: 14px;
+  height: 14px;
+}
+.send.stop {
+  background: var(--fg);
+  color: var(--bg);
+}

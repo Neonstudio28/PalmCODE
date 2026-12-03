@@ -1,0 +1,144 @@
+{
+  "name": "palm-agent",
+  "displayName": "Palm Agent",
+  "description": "Palm's agent in the side bar: ask, plan and edit with the agent beside your code.",
+  "version": "0.1.0",
+  "publisher": "palm",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["AI", "Themes"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The agent edits files and runs commands, so it waits until you trust the folder."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "configurationDefaults": {
+      "window.autoDetectColorScheme": true,
+      "workbench.colorTheme": "Palm Dark",
+      "workbench.preferredDarkColorTheme": "Palm Dark",
+      "workbench.preferredLightColorTheme": "Palm Light",
+      "workbench.activityBar.location": "top",
+      "workbench.secondarySideBar.defaultVisibility": "visible",
+      "workbench.layoutControl.enabled": true,
+      "workbench.startupEditor": "none",
+      "workbench.tips.enabled": false,
+      "workbench.welcomePage.walkthroughs.openOnInstall": false,
+      "workbench.welcomePage.extraAnnouncements": false,
+      "window.commandCenter": false,
+      "chat.disableAIFeatures": true,
+      "chat.commandCenter.enabled": false,
+      "editor.minimap.enabled": false,
+      "editor.cursorBlinking": "smooth",
+      "editor.smoothScrolling": true,
+      "workbench.list.smoothScrolling": true,
+      "telemetry.telemetryLevel": "off"
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "palm",
+          "title": "Palm",
+          "icon": "media/palm.svg"
+        }
+      ],
+      "activitybar": [
+        {
+          "id": "palm-legacy",
+          "title": "Palm",
+          "icon": "media/palm.svg"
+        }
+      ]
+    },
+    "views": {
+      "palm": [
+        {
+          "type": "webview",
+          "id": "palm.agent",
+          "name": "New Agent",
+          "icon": "media/palm.svg",
+          "when": "!palm.legacyLayout"
+        }
+      ],
+      "palm-legacy": [
+        {
+          "type": "webview",
+          "id": "palm.agentLegacy",
+          "name": "Agent",
+          "icon": "media/palm.svg",
+          "when": "palm.legacyLayout"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "palm.newChat", "title": "New Agent", "category": "Palm", "icon": "$(add)" },
+      { "command": "palm.appearance", "title": "Appearance…", "category": "Palm", "icon": "$(color-mode)" },
+      { "command": "palm.focus", "title": "Focus Agent", "category": "Palm" },
+      { "command": "palm.addToChat", "title": "Add Selection to Chat", "category": "Palm" },
+      { "command": "palm.stop", "title": "Stop the Agent", "category": "Palm" },
+      { "command": "palm.openInPalm", "title": "Open Folder in Palm", "category": "Palm" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "palm.newChat", "when": "view == palm.agent || view == palm.agentLegacy", "group": "navigation@1" },
+        { "command": "palm.appearance", "when": "view == palm.agent || view == palm.agentLegacy", "group": "navigation@2" }
+      ],
+      "editor/context": [
+        { "command": "palm.addToChat", "when": "editorHasSelection", "group": "palm@1" }
+      ]
+    },
+    "keybindings": [
+      { "command": "palm.addToChat", "key": "cmd+l", "mac": "cmd+l", "win": "ctrl+l", "linux": "ctrl+l", "when": "editorTextFocus" },
+      { "command": "palm.focus", "key": "cmd+i", "mac": "cmd+i", "win": "ctrl+i", "linux": "ctrl+i" },
+      { "command": "palm.newChat", "key": "shift+cmd+l", "mac": "shift+cmd+l", "win": "shift+ctrl+l", "linux": "shift+ctrl+l" }
+    ],
+    "configuration": {
+      "title": "Palm",
+      "properties": {
+        "palm.model": {
+          "type": "string",
+          "default": "",
+          "description": "The model the agent uses, as OpenCode names it (for example opencode/big-pickle). Empty uses Palm's default model."
+        },
+        "palm.opencodePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the opencode command. Empty finds it on your PATH or in ~/.opencode/bin."
+        },
+        "palm.openOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the agent when a window opens."
+        },
+        "palm.includeCurrentFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Tell the agent which file is open (and what is selected) with each message."
+        },
+        "palm.appearance": {
+          "type": "string",
+          "enum": ["system", "light", "dark"],
+          "enumItemLabels": ["Match System", "Palm Light", "Palm Dark"],
+          "enumDescriptions": [
+            "Palm Light by day and Palm Dark by night, following macOS.",
+            "Always Palm Light.",
+            "Always Palm Dark."
+          ],
+          "default": "system",
+          "order": 0,
+          "markdownDescription": "How Palm IDE looks. Choosing a theme any other way (the theme picker or **Color Theme**) also stops it following the system, so the theme you pick is the one you see."
+        }
+      }
+    },
+    "themes": [
+      { "label": "Palm Dark", "uiTheme": "vs-dark", "path": "./themes/palm-dark.json" },
+      { "label": "Palm Light", "uiTheme": "vs", "path": "./themes/palm-light.json" }
+    ]
+  }
+}

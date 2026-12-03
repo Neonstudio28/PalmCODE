@@ -1,0 +1,135 @@
+NOVAYA ZEMLYA LICENSE, VERSION 1.0
+Short identifier: NZL-1.0
+
+Copyright (c) 2026 Neonstudio28. All rights reserved except for the limited permissions expressly granted below.
+
+IMPORTANT NOTICE
+This is a custom, source-available software license. It is not an OSI-approved open-source license. It permits private, non-commercial use and private modification only. It does not permit redistribution of the Software or Modified Versions. This text is a draft for legal review and should not be treated as a guarantee of enforceability in every jurisdiction.
+
+1. DEFINITIONS
+
+1.1 "Licensor" means the person or legal entity identified as the copyright holder in the copyright notice accompanying the Software, but only to the extent that person or entity owns or controls the relevant rights.
+
+1.2 "You" means an individual natural person who obtains a copy of the Software. A company, partnership, association, institution, government body, or other legal entity is not licensed under this document and must obtain separate written permission from the Licensor.
+
+1.3 "Software" means the source code, object code, scripts, configuration files, documentation, and other materials that the Licensor expressly identifies as being provided under this License. Software does not include third-party components governed by separate license terms.
+
+1.4 "Modified Version" means the Software, or any portion of it, that has been altered, adapted, translated, ported, extended, combined with other material, or otherwise modified, including any copy or work that contains a substantial portion of the Software.
+
+1.5 "Personal Use" means use by You, solely for Your own private learning, personal study, testing, experimentation, research, or hobby activities, without providing access or services to another person and without connection to a business, employer, client, paid assignment, commercial product, or organisation's operations.
+
+1.6 "Commercial Purpose" means any use intended to obtain, support, promote, or contribute to money, revenue, compensation, customers, commercial advantage, or other material economic benefit for You or another person or organisation. Commercial Purpose includes, without limitation: selling, renting, licensing, sublicensing, or charging for the Software or a Modified Version; offering paid access, hosted access, SaaS, APIs, or software services; using the Software for a client, employer, paid assignment, business, or revenue-generating operation; monetising a website, application, video, or service through advertisements, subscriptions, sponsorships, affiliate arrangements, paid support, or donations connected with access to or use of the Software; and including the Software or a Modified Version in a product or service offered for payment or commercial advantage.
+
+1.7 "Distribute" or "Distribution" means to sell, give, publish, upload, transmit, share, sublicense, rent, lend, release, mirror, or otherwise provide a copy of the Software or a Modified Version to another person or make it available for another person to obtain, access, download, execute, or use. Distribution includes source code, object code, binaries, installers, packages, containers, patches, diffs that reproduce or enable reconstruction of protected code, public or shared repository copies, and network-hosted or remotely accessible instances.
+
+2. LIMITED PERMISSION FOR PERSONAL USE AND PRIVATE MODIFICATION
+
+2.1 Subject to Your continuous compliance with this License, the Licensor grants You a limited, worldwide, non-exclusive, royalty-free, non-transferable, non-sublicensable copyright permission to:
+
+(a) obtain a copy of the Software from a source made available or authorised by the Licensor;
+(b) install, execute, inspect, study, and use that copy solely for Personal Use;
+(c) make reasonable local copies and backups needed for that Personal Use; and
+(d) create, compile, test, and use Modified Versions solely for Your own Personal Use, on devices under Your personal control and not made accessible to other people.
+
+2.2 The permission in Section 2.1 is granted to You as an individual. It does not authorise use by an organisation, on behalf of an organisation, for a client, for an employer, or as part of a paid or revenue-generating activity.
+
+2.3 You may keep private copies and private Modified Versions for as long as You comply with this License. You do not receive any right to publish, share, transfer, or distribute them.
+
+3. NO DISTRIBUTION OR PUBLICATION
+
+3.1 You must not Distribute the Software or any Modified Version, whether for money or free of charge, in whole or in part, in source, object, executable, hosted, or any other form, unless the Licensor gives You prior, express, written permission.
+
+3.2 Without limiting Section 3.1, You must not:
+
+(a) publish, upload, mirror, or make available the Software or a Modified Version on a website, public or shared code repository, code-hosting service, package registry, application store, file-sharing service, forum, or other distribution platform;
+(b) create or publish a fork, clone, mirror, public patch, public diff, or public derivative repository containing or reproducing any protected part of the Software;
+(c) give, sell, lend, transfer, sublicense, or otherwise provide a copy of the Software or a Modified Version to another person;
+(d) make the Software or a Modified Version available through a server, hosted application, SaaS product, API, remote desktop, network service, or other arrangement that permits another person to access or use it; or
+(e) distribute a Modified Version under this License, another open-source license, a proprietary license, or any other set of terms.
+
+3.3 You may direct another person to the Licensor's official project page or authorised download location. You may not provide that person with your own copy, mirror, fork, or Modified Version.
+
+4. NO COMMERCIAL USE OR MONETISATION
+
+4.1 You must not use, exploit, or permit the use of the Software or any Modified Version for any Commercial Purpose.
+
+4.2 This restriction applies whether the Commercial Purpose is pursued directly or indirectly, whether or not a profit is actually made, and whether the Software is supplied for a fee or free of charge as part of a revenue-generating or commercially advantageous activity.
+
+4.3 A separate written commercial license signed or expressly approved by the Licensor is required for any commercial use. Silence, public availability of the source code, or the fact that another person has used the Software does not constitute commercial permission.
+
+5. ATTRIBUTION, COPYRIGHT NOTICES, AND PROJECT IDENTITY
+
+5.1 You must not remove, obscure, alter, or misrepresent copyright notices, author notices, license notices, or other ownership notices included with the Software. You must retain those notices in all private copies and Modified Versions.
+
+5.2 You must not claim or imply that You authored, own, created, maintain, officially represent, or are endorsed by the original Software or the Licensor when that is not true.
+
+5.3 You must not present the Software or a Modified Version as an official release, official fork, authorised product, or work endorsed by the Licensor without the Licensor's prior written permission.
+
+5.4 This License does not grant permission to use the Licensor's or the project's names, logos, trademarks, service marks, domains, or branding in a way that suggests sponsorship, affiliation, or endorsement. Any permitted descriptive reference must be truthful and must not create confusion about origin or approval.
+
+6. OWNERSHIP AND RESERVED RIGHTS
+
+6.1 The Software is licensed, not sold. As between You and the Licensor, the Licensor retains all rights, title, and interest in the Software that the Licensor owns or controls, subject to the limited permission expressly granted in this License.
+
+6.2 You retain whatever rights You may have in original material that You create independently. However, this does not give You permission to Distribute a Modified Version that contains, incorporates, or is derived from the Software.
+
+6.3 No rights are granted by implication, exhaustion, estoppel, or otherwise except for the limited copyright permission expressly stated in Section 2. No patent license or trademark license is granted by this document.
+
+6.4 Nothing in this License claims ownership over general ideas, concepts, methods, algorithms, facts, functionality, or know-how that are not protected by applicable intellectual-property law. This License does not prevent the independent creation of software that does not copy protected expression from the Software.
+
+7. THIRD-PARTY MATERIAL AND CONTRIBUTIONS
+
+7.1 This License applies only to material that the Licensor owns or is authorised to license under these terms. Third-party libraries, packages, fonts, assets, code, and other materials remain subject to their own license terms and notices. Those terms are not changed by this License.
+
+7.2 The Licensor must not apply this License to third-party material unless the Licensor has the legal right to do so. A list of third-party components and their applicable licenses should be provided separately where relevant.
+
+7.3 No contribution, issue attachment, patch, or submission from You changes this License or transfers ownership to the Licensor unless You and the Licensor enter into a separate written agreement covering that contribution.
+
+8. SEPARATE PERMISSION
+
+The Licensor may, at the Licensor's sole discretion, grant an individual or organisation separate written permission to distribute, publish, sublicense, or commercially use the Software or a Modified Version. Any such permission applies only to the scope expressly stated in that written authorisation. No general permission is created for anyone else.
+
+9. TERMINATION
+
+9.1 The permissions granted to You terminate automatically if You materially breach this License.
+
+9.2 If the breach is capable of being remedied, the Licensor may provide written notice describing the breach and allow thirty (30) days to remedy it. If You fully remedy the breach within that period, including by stopping the unauthorised activity and taking reasonable steps to remove unauthorised copies under Your control, the permissions may be reinstated to the extent permitted by applicable law. The Licensor may confirm reinstatement in writing.
+
+9.3 Upon termination, You must stop using the Software and Modified Versions and delete or destroy all copies under Your control, except to the extent retention is required by law. Sections concerning ownership, restrictions, disclaimers, liability, and interpretation survive to the extent necessary to give them effect.
+
+10. NO WARRANTY
+
+To the maximum extent permitted by applicable law, the Software is provided "AS IS" and "AS AVAILABLE", without warranties or conditions of any kind, whether express, implied, statutory, or otherwise, including warranties of merchantability, fitness for a particular purpose, title, non-infringement, accuracy, or uninterrupted operation. You are responsible for determining whether the Software is suitable for Your use.
+
+11. LIMITATION OF LIABILITY
+
+To the maximum extent permitted by applicable law, the Licensor will not be liable for indirect, incidental, special, exemplary, punitive, or consequential loss, or for loss of data, profits, revenue, business, goodwill, or opportunity, arising out of or relating to the Software or this License, under any legal theory. Nothing in this License excludes or limits liability that cannot lawfully be excluded or limited.
+
+12. GENERAL TERMS
+
+12.1 If any provision of this License is held unenforceable, it will be limited or severed only to the extent necessary, and the remaining provisions will continue to apply to the extent permitted by law.
+
+12.2 A failure or delay by the Licensor to enforce a provision is not a waiver of that provision or any other right.
+
+12.3 This License is the entire license granted by the Licensor for the Software unless a separate written agreement expressly overrides it.
+
+12.4 This License is subject to applicable law, including any mandatory statutory exceptions and rights that cannot lawfully be waived or restricted. It does not purport to remove any right that applicable law makes non-waivable.
+
+12.5 Governing law, dispute resolution, and competent courts should be completed by qualified legal counsel for the Licensor's jurisdiction before this License is published as a final legal instrument.
+
+13. ACCEPTANCE
+
+By downloading, installing, copying, running, or modifying the Software, You acknowledge that You have read and agree to the terms of this License. If You do not agree, do not download, install, copy, run, or modify the Software, and delete any copy already obtained.
+
+---
+
+LICENSOR DETAILS TO COMPLETE BEFORE PUBLICATION
+
+Copyright holder: [FULL LEGAL NAME OF COPYRIGHT OWNER]
+Project name: [PROJECT NAME]
+Copyright year: [YEAR]
+Official source/download location: [URL]
+Contact for written permissions: [EMAIL OR OTHER CONTACT]
+Governing law and courts: [TO BE COMPLETED WITH QUALIFIED LEGAL COUNSEL]
+
+END OF NOVAYA ZEMLYA LICENSE 1.0 (NZL-1.0)
