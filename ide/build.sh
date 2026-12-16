@@ -83,6 +83,7 @@ ditto "$base" "$out"
 contents="$out/Contents"
 app="$contents/Resources/app"
 plist="$contents/Info.plist"
+cp "$repo/LICENSE" "$repo/NOTICE" "$repo/THIRD_PARTY_NOTICES.md" "$contents/Resources/"
 pb=/usr/libexec/PlistBuddy
 
 # ---- the bundle: executable, helpers, Info.plist
