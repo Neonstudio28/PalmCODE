@@ -13,7 +13,7 @@ welcome.
   downloaded VSCodium bundles or build output.
 - Only contribute code and assets you have the right to submit. By opening a
   pull request, you agree that your contribution is provided under the
-  repository's Apache License 2.0.
+  repository's PolyForm Noncommercial License 1.0.0.
 
 ## Development setup
 

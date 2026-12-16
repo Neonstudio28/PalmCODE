@@ -16,5 +16,5 @@ sequence, which is a separate standalone artifact.
 
 These images are third-party work by their original author and are included
 with permission licensed to Neonstudio28 for use in PalmCODE. They are not
-covered by PalmCODE's Apache-2.0 license. Do not reuse or redistribute them
-outside PalmCODE without checking the author's terms.
+covered by PalmCODE's PolyForm Noncommercial License 1.0.0. Do not reuse
+or redistribute them outside PalmCODE without checking the author's terms.
