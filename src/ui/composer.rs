@@ -1,8 +1,9 @@
 //! The Palm composer and its model + reasoning selector.
 //!
-//! One rounded box: the text on top, a quiet control row underneath with an
-//! attach button, a "Model · Reasoning" pill and a square send / stop
-//! control. The pill opens a Hoplite-style popover: one searchable model list
+//! One rounded translucent box: the text on top, a quiet control row underneath
+//! with an attach button and a "Model · Reasoning" pill on the left, and mic
+//! plus send / stop controls on the right. The pill opens a Hoplite-style
+//! popover: one searchable model list
 //! (starred favourites, then one section per provider, each row wearing the
 //! provider's mark, the first nine numbered) with a card beside the
 //! highlighted model: what it is, how it rates, and its reasoning slider.
@@ -65,7 +66,12 @@ pub fn show(app: &mut PalmApp, ui: &mut egui::Ui, rect: Rect, kind: ComposerKind
         components::soft_shadow(ui.painter(), &theme, rect, 18.0, 1.0);
     }
     let border = theme.mix(c.border, c.border_strong, focus_t);
-    ui.painter().rect(rect, CornerRadius::same(18), c.composer, Stroke::new(1.0_f32, border), egui::StrokeKind::Inside);
+    let surface_fill = if kind == ComposerKind::Home && !theme.solid_overlays {
+        theme.alpha(c.composer, 216)
+    } else {
+        c.composer
+    };
+    ui.painter().rect(rect, CornerRadius::same(18), surface_fill, Stroke::new(1.0_f32, border), egui::StrokeKind::Inside);
     if ui.interact(rect, text_id.with("body"), Sense::click()).clicked() {
         app.focus_composer = true;
     }
@@ -103,8 +109,8 @@ pub fn show(app: &mut PalmApp, ui: &mut egui::Ui, rect: Rect, kind: ComposerKind
         }
     });
 
-    // Control row: "+" and the mode on the left; model, mic and send on
-    // the right, as in Cursor.
+    // Control row: "+", the model and the mode on the left; mic and send
+    // on the right.
     let row = Rect::from_min_max(egui::pos2(rect.left() + 8.0, rect.bottom() - 42.0), egui::pos2(rect.right() - 8.0, rect.bottom() - 8.0));
     let mut left = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::left_to_right(egui::Align::Center)));
     left.spacing_mut().item_spacing.x = 4.0;
@@ -114,9 +120,6 @@ pub fn show(app: &mut PalmApp, ui: &mut egui::Ui, rect: Rect, kind: ComposerKind
         left.memory_mut(|m| m.toggle_popup(attach_id));
     }
     let mode = app.store.settings.ai.mode;
-    if mode != AgentMode::Agent && mode_chip(&mut left, &theme, mode).on_hover_text(format!("{} mode: {}\nClick to change", mode.label(), mode.detail())).clicked() {
-        left.memory_mut(|m| m.open_popup(attach_id));
-    }
     let mut picked_mode = None;
     egui::popup::popup_above_or_below_widget(&left, attach_id, &plus, egui::AboveOrBelow::Above, egui::PopupCloseBehavior::CloseOnClick, |ui| {
         ui.set_min_width(240.0);
@@ -152,6 +155,24 @@ pub fn show(app: &mut PalmApp, ui: &mut egui::Ui, rect: Rect, kind: ComposerKind
         app.focus_composer = true;
     }
 
+    let mode_reserved = if mode == AgentMode::Agent { 0.0 } else { 96.0 };
+    let right_reserved = 42.0 + if app.store.settings.voice.enabled { 36.0 } else { 0.0 } + if running { 22.0 } else { 0.0 };
+    let pill_width = (left.available_width() - mode_reserved - right_reserved).clamp(120.0, 276.0);
+    let pill = model_pill(&mut left, app, pill_width);
+    if pill.clicked() {
+        app.picker.open = !app.picker.open;
+        app.picker.anchor = Some(pill.rect);
+        app.picker.focus_search = true;
+        app.picker.hover = None;
+        app.picker.search.clear();
+    }
+    if app.picker.open {
+        app.picker.anchor = Some(pill.rect);
+    }
+    if mode != AgentMode::Agent && mode_chip(&mut left, &theme, mode).on_hover_text(format!("{} mode: {}\nClick to change", mode.label(), mode.detail())).clicked() {
+        left.memory_mut(|m| m.open_popup(attach_id));
+    }
+
     let mut right = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::right_to_left(egui::Align::Center)));
     right.spacing_mut().item_spacing.x = 6.0;
     let enabled = running || !app.composer.trim().is_empty();
@@ -184,18 +205,6 @@ pub fn show(app: &mut PalmApp, ui: &mut egui::Ui, rect: Rect, kind: ComposerKind
             app.toggle_voice();
         }
     }
-    let pill = model_pill(&mut right, app);
-    if pill.clicked() {
-        app.picker.open = !app.picker.open;
-        app.picker.anchor = Some(pill.rect);
-        app.picker.focus_search = true;
-        app.picker.hover = None;
-        app.picker.search.clear();
-    }
-    if app.picker.open {
-        app.picker.anchor = Some(pill.rect);
-    }
-
     voice_strip(app, ui, rect);
 
     if submit && !running && !app.composer.trim().is_empty() {
@@ -205,7 +214,7 @@ pub fn show(app: &mut PalmApp, ui: &mut egui::Ui, rect: Rect, kind: ComposerKind
     false
 }
 
-/// The microphone control in the composer's left-hand row.
+/// The microphone control in the composer's right-hand row.
 fn voice_button(ui: &mut egui::Ui, theme: &crate::theme::Theme, app: &PalmApp) -> egui::Response {
     use crate::voice::VoiceState;
     let c = &theme.colors;
@@ -354,7 +363,7 @@ fn byte_index(text: &str, char_index: usize) -> usize {
     text.char_indices().nth(char_index).map(|(i, _)| i).unwrap_or(text.len())
 }
 
-fn model_pill(ui: &mut egui::Ui, app: &PalmApp) -> egui::Response {
+fn model_pill(ui: &mut egui::Ui, app: &PalmApp, max_width: f32) -> egui::Response {
     let theme = &app.theme;
     let c = &theme.colors;
     let reasoning = app.store.settings.ai.reasoning;
@@ -363,12 +372,13 @@ fn model_pill(ui: &mut egui::Ui, app: &PalmApp) -> egui::Response {
     let (name, free) = components::split_free(&full_name);
     let logo = app.active_provider().map(Icon::for_config).unwrap_or(Icon::Cpu);
     let font = theme::display(12.5);
-    let galley = components::elided(ui, name, font, c.text_secondary, 220.0);
     // Free and reasoning read as their own coloured tags, apart from the name.
     let free_w = if free { components::badge_width(ui.painter(), theme, "Free", 10.0) + 6.0 } else { 0.0 };
     let reason = (supports && reasoning != Reasoning::Off).then(|| reasoning.short());
     let reason_w = reason.map(|r| components::badge_width(ui.painter(), theme, r, 10.0) + 6.0).unwrap_or(0.0);
-    let w = galley.size().x + 56.0 + free_w + reason_w;
+    let name_cap = (max_width - 56.0 - free_w - reason_w).clamp(56.0, 220.0);
+    let galley = components::elided(ui, name, font, c.text_secondary, name_cap);
+    let w = (galley.size().x + 56.0 + free_w + reason_w).min(max_width);
     let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, 30.0), Sense::CLICK);
     let t = components::hover_t(ui, theme, &resp).max(if app.picker.open { 1.0 } else { 0.0 });
     if t > 0.0 {
