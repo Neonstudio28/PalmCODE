@@ -3,8 +3,12 @@ name = "palm"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
-description = "Palm — a native macOS AI software studio"
-authors = ["Palm"]
+description = "PalmCODE — a native macOS AI software studio"
+authors = ["Neonstudio28"]
+license = "PolyForm-Noncommercial-1.0.0"
+repository = "https://github.com/Neonstudio28/PalmCODE"
+homepage = "https://usepalm.tech"
+publish = false
 build = "build.rs"
 
 [[bin]]
@@ -81,7 +85,7 @@ name = "Palm"
 identifier = "app.palm.Palm"
 icon = ["assets/brand/Palm-1024.png", "assets/brand/Palm.icns"]
 version = "0.1.0"
-short_description = "A native AI software studio for macOS"
+short_description = "PalmCODE — a native AI software studio for macOS"
 category = "Developer Tools"
 
 [package.metadata.bundle.osx]

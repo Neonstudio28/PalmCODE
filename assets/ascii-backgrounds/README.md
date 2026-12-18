@@ -14,6 +14,7 @@ sequence, which is a separate standalone artifact.
 
 ## Licensing
 
-These images are third-party work by their original author. They are included
-here as reference material. Check the author's terms before shipping them in a
-distributed build.
+These images are third-party work by their original author and are included
+with permission licensed to Neonstudio28 for use in PalmCODE. They are not
+covered by PalmCODE's PolyForm Noncommercial License 1.0.0. Do not reuse
+or redistribute them outside PalmCODE without checking the author's terms.

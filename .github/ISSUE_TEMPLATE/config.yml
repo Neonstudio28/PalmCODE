@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: PalmCODE support
+    url: https://usepalm.tech/support.html
+    about: Installation help, troubleshooting and product support.
+  - name: Security reports
+    url: https://github.com/Neonstudio28/PalmCODE/blob/main/SECURITY.md
+    about: Report vulnerabilities privately instead of opening a public issue.
