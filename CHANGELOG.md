@@ -5,6 +5,14 @@ All notable changes to PalmCODE are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses semantic versioning once it reaches 1.0.0.
 
+## [Unreleased]
+
+### Changed
+
+- Relicensed PalmCODE's original source code under AGPL-3.0-only and added a
+  trademark and branding policy for community forks. Existing third-party
+  licenses and permissions remain unchanged.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

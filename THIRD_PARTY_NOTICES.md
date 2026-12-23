@@ -18,7 +18,7 @@ inventory for Rust crates.
 | Funnel Display | Fonts in `assets/fonts/` | SIL Open Font License 1.1; see [`assets/fonts/FunnelDisplay-OFL.txt`](assets/fonts/FunnelDisplay-OFL.txt) |
 | Geist | Fonts in `assets/fonts/` | SIL Open Font License 1.1; see [`assets/fonts/Geist-OFL.txt`](assets/fonts/Geist-OFL.txt) |
 | Open Sans | Fonts in `assets/fonts/` | SIL Open Font License 1.1; see [`assets/fonts/OpenSans-OFL.txt`](assets/fonts/OpenSans-OFL.txt) |
-| ASCII landscape artwork by [Alim Joldaspayev](https://x.com/alimdesigner_/status/2125890614646722855) | Wallpaper/reference artwork in `assets/ascii-backgrounds/` | Included with permission licensed to Neonstudio28 for PalmCODE; not covered by the PolyForm Noncommercial License 1.0.0. See [`assets/ascii-backgrounds/README.md`](assets/ascii-backgrounds/README.md). |
+| ASCII landscape artwork by [Alim Joldaspayev](https://x.com/alimdesigner_/status/2125890614646722855) | Wallpaper/reference artwork in `assets/ascii-backgrounds/` | Included with permission licensed to Neonstudio28 for PalmCODE; not covered by PalmCODE's AGPL-3.0-only license. See [`assets/ascii-backgrounds/README.md`](assets/ascii-backgrounds/README.md). |
 
 ## Build-time and runtime components
 
@@ -28,6 +28,11 @@ inventory for Rust crates.
 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Local speech-to-text through `whisper-rs` | MIT. Model files are downloaded separately from Hugging Face at runtime. |
 | Rust crates in `Cargo.lock` | Application dependencies | Each crate remains under the license declared by its authors. Review `Cargo.lock` and the crates' license files before redistributing binaries. |
 | [egui](https://github.com/emilk/egui), `eframe` and `wgpu` | User interface and rendering | MIT or Apache-2.0, as declared by those projects. |
+
+## PalmCODE branding
+
+The AGPL covers the original project source code, not a grant of trademark
+rights. See [TRADEMARK.md](TRADEMARK.md) for the branding policy.
 
 ## Provider names and logos
 

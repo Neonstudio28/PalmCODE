@@ -1,10 +1,10 @@
 # PalmCODE
 
-A native macOS AI software studio: agent chat, code editing, terminal, git,
+An open-source native macOS AI software studio: agent chat, code editing, terminal, git,
 local models and voice input in one Rust app. PalmCODE is built with
 [`egui`](https://github.com/emilk/egui), `eframe` and `wgpu`.
 
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-blue.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](assets/macos/Info.plist)
 [![CI](https://github.com/Neonstudio28/PalmCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/Neonstudio28/PalmCODE/actions/workflows/ci.yml)
 
@@ -99,12 +99,31 @@ opening a pull request, and follow the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md
 
 ## License
 
-PalmCODE is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE).
-The license permits use, modification and distribution for noncommercial
-purposes, subject to its notice conditions. Commercial use requires separate
-permission from Neonstudio28.
+PalmCODE's original source code is licensed under the
+[GNU Affero General Public License, version 3 only (AGPL-3.0-only)](LICENSE).
+You are free to use, study, modify, share and commercially use the software
+subject to the license. When distributing covered builds or offering modified
+versions to users over a network, comply with the corresponding-source
+requirements of the AGPL.
 
-PalmCODE, Palm and the palm logo are project identifiers and branding; the
-PolyForm license applies to the code and does not grant trademark rights.
-Third-party components and bundled assets remain under their own licenses;
-see [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Official source code and release history are available in the
+[GitHub repository](https://github.com/Neonstudio28/PalmCODE).
+Distributors of binaries must make the corresponding source for their exact
+build available as required by the license, including applicable build scripts
+and modifications.
+
+Third-party components and separately licensed artwork retain their own terms;
+see [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This license change does not alter the terms under which earlier versions were
+already distributed.
+
+## Trademarks and forks
+
+Forks and contributions are welcome. The software license does not grant
+trademark rights in PalmCODE, Palm IDE, Palm, or their logos and branding.
+Use distinct branding for publicly distributed forks and make clear that
+unofficial builds are not endorsed by or affiliated with Neonstudio28.
+Truthful attribution, required copyright notices and lawful references to
+PalmCODE are welcome.
+
+See [TRADEMARK.md](TRADEMARK.md) for the branding policy.
