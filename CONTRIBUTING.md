@@ -13,7 +13,9 @@ welcome.
   downloaded VSCodium bundles or build output.
 - Only contribute code and assets you have the right to submit. By opening a
   pull request, you agree that your contribution is provided under the
-  repository's PolyForm Noncommercial License 1.0.0.
+  repository's GNU Affero General Public License v3.0 only (AGPL-3.0-only).
+  Clearly identify third-party material and its applicable license. See
+  [TRADEMARK.md](TRADEMARK.md) for the project's branding policy.
 
 ## Development setup
 
