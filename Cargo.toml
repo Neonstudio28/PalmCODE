@@ -49,7 +49,7 @@ block2 = "0.6"
 # Local speech-to-text: whisper.cpp, on the GPU through Metal.
 whisper-rs = { version = "0.16", features = ["metal"] }
 base64 = "0.22"
-which = "7"
+which = "8"
 muda = "0.15"
 url = "2"
 percent-encoding = "2"
